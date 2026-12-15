@@ -8,6 +8,7 @@ export type FilterDef<T extends RowData> = {
 	accessor_fn?: (row: T) => any;
 	allow_swap: boolean;
 	available_operations: FilterOperation[];
+	operations_use_select?: boolean;
 	display_meta: {
 		icon?: IconDefinition;
 		name: string;

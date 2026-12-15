@@ -2,6 +2,7 @@
 	import { Badge } from "$lib/components/ui/badge";
 	import { Calendar } from "$lib/components/ui/calendar";
 	import { Popover, PopoverContent, PopoverTrigger } from "$lib/components/ui/popover";
+	import HybridCalendar from "$lib/components/utils/HybridCalendar.svelte";
 	import { FormatDateStd } from "$lib/utils/formatting";
 	import { fromDate, getLocalTimeZone, type DateValue } from "@internationalized/date";
 	import { LucideCalendar } from "@lucide/svelte";
@@ -34,12 +35,10 @@
 		{/snippet}
 	</PopoverTrigger>
 	<PopoverContent align="start" class="w-63 p-0" side="top">
-		<Calendar
-			captionLayout="dropdown"
+		<HybridCalendar
 			maxValue={fromDate(new Date(), getLocalTimeZone())}
-			type="single"
-			onValueChange={(val) => HandleCalendarDateChange(val)}
-			value={fromDate(date, getLocalTimeZone())}
+			onValueChange={(val) => (val ? onDateChange(val) : {})}
+			value={date}
 		/>
 	</PopoverContent>
 </Popover>

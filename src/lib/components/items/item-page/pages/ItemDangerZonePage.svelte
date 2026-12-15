@@ -23,9 +23,11 @@
 	} from "$lib/components/ui/field";
 	import FieldControl from "$lib/components/ui/field/field-control.svelte";
 	import { Select, SelectContent, SelectItem, SelectTrigger } from "$lib/components/ui/select";
+	import { Tooltip, TooltipContent, TooltipTrigger } from "$lib/components/ui/tooltip";
 	import { OpenDestructiveActionDialog } from "$lib/components/utils/dialogs/destructive-dialog-state.svelte";
 	import { GetStatusFriendlyName } from "$lib/items/utils";
 	import type { ItemWithLabels } from "$lib/server/db/schema";
+	import { LucideAlertTriangle } from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
 
 	type Props = {
@@ -71,17 +73,25 @@
 
 <SettingsLayout class="p-6! pt-12!">
 	<SettingsGroup>
-		<SettingsGroupHeader>Destructive Item Actions</SettingsGroupHeader>
+		<SettingsGroupHeader>Item Actions</SettingsGroupHeader>
 
 		<FormCard>
 			<FormCardSection>
 				<FieldGroup>
 					<Field orientation="responsive-centered">
 						<FieldContent>
-							<FieldTitle>Override Item Status</FieldTitle>
-							<FieldDescription
-								>Override the automatically assigned status (Medium Risk)</FieldDescription
-							>
+							<div class="flex flex-row items-center gap-2">
+								<FieldTitle>Override Item Status</FieldTitle>
+								<Tooltip>
+									<TooltipTrigger>
+										{#snippet child({ props })}
+											<LucideAlertTriangle {...props} class="size-3.5 stroke-warning" />
+										{/snippet}
+									</TooltipTrigger>
+									<TooltipContent>Medium Risk</TooltipContent>
+								</Tooltip>
+							</div>
+							<FieldDescription>Override the automatically assigned status</FieldDescription>
 						</FieldContent>
 
 						<FieldControl>
@@ -101,23 +111,43 @@
 
 					<Field orientation="responsive-centered">
 						<FieldContent>
-							<FieldTitle>Delete Item Listings</FieldTitle>
+							<div class="flex flex-row items-center gap-2">
+								<FieldTitle>Delete Item Listings</FieldTitle>
+								<Tooltip>
+									<TooltipTrigger>
+										{#snippet child({ props })}
+											<LucideAlertTriangle {...props} class="size-3.5 stroke-destructive" />
+										{/snippet}
+									</TooltipTrigger>
+									<TooltipContent>High Risk</TooltipContent>
+								</Tooltip>
+							</div>
 							<FieldDescription>Delete all recorded listings for this item</FieldDescription>
 						</FieldContent>
 
 						<FieldControl>
-							<Button variant="outline">Delete All Listings</Button>
+							<Button variant="destructive">Delete All Listings</Button>
 						</FieldControl>
 					</Field>
 
 					<Field orientation="responsive-centered">
 						<FieldContent>
-							<FieldTitle>Delete Item Fees</FieldTitle>
+							<div class="flex flex-row items-center gap-2">
+								<FieldTitle>Delete Item Fees</FieldTitle>
+								<Tooltip>
+									<TooltipTrigger>
+										{#snippet child({ props })}
+											<LucideAlertTriangle {...props} class="size-3.5 stroke-destructive" />
+										{/snippet}
+									</TooltipTrigger>
+									<TooltipContent>High Risk</TooltipContent>
+								</Tooltip>
+							</div>
 							<FieldDescription>Delete all recorded fees for this item</FieldDescription>
 						</FieldContent>
 
 						<FieldControl>
-							<Button variant="outline">Delete All Fees</Button>
+							<Button variant="destructive">Delete All Fees</Button>
 						</FieldControl>
 					</Field>
 				</FieldGroup>

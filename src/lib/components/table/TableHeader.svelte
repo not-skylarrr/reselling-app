@@ -69,7 +69,7 @@
 	}
 </script>
 
-<div class="sticky top-0 flex h-9 shrink-0 items-center divide-x border-b px-1">
+<div class="sticky top-0 flex h-9 shrink-0 items-center divide-x border-b px-1 dark:bg-sidebar">
 	{#if table_state.selection_enabled != false}
 		<div class="flex h-full w-11 shrink-0 flex-row items-center justify-center">
 			<Checkbox

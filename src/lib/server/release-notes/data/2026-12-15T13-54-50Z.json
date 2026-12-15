@@ -1,0 +1,34 @@
+{
+	"title": "Untitled Release",
+	"released_at": "2026-12-15T13:54:50Z",
+	"changes": [
+		{
+			"title": "Hybrid Calendar",
+			"type": "added",
+			"details": [
+				"The calendar now supports both natural language and the traditional calendar input"
+			]
+		},
+		{
+			"title": "Misc UI Changes",
+			"type": "improved",
+			"details": [
+				"A few layout and details have been updated to match the design system"
+			]
+		},
+		{
+			"title": "Custom Marketplaces",
+			"type": "upcoming",
+			"details": [
+				"It is planned to allow custom marketplaces to be added for item listings"
+			]
+		},
+		{
+			"title": "Analytics Rework",
+			"type": "upcoming",
+			"details": [
+				"Planned updates to the layout, displayed data and filter functions"
+			]
+		}
+	]
+}

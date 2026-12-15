@@ -58,7 +58,7 @@
 
 <div
 	class={cn(
-		"@container relative flex h-14 w-full shrink-0 flex-row items-center gap-3 overflow-hidden border-b px-2.5",
+		"@container relative flex h-14 w-full shrink-0 flex-row items-center gap-3 overflow-hidden border-b px-2.5 dark:bg-sidebar",
 		class_name,
 	)}
 >

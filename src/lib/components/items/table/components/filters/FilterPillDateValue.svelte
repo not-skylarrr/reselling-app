@@ -4,10 +4,11 @@
 	import { cn } from "$lib/utils";
 	import { fromDate, getLocalTimeZone } from "@internationalized/date";
 	import { format } from "date-fns";
+	import HybridCalendar from "$lib/components/utils/HybridCalendar.svelte";
 
 	type Props = {
 		defaultOpen?: boolean;
-		onValueChange: (val: Date) => void;
+		onValueChange: (val: Date | undefined) => void;
 		value: Date | undefined;
 	};
 
@@ -36,14 +37,11 @@
 		class="w-auto overflow-hidden p-0"
 		onCloseAutoFocus={(ev) => ev.preventDefault()}
 	>
-		<Calendar
-			type="single"
-			captionLayout="dropdown"
-			value={calendar_value}
+		<HybridCalendar
+			{value}
 			onValueChange={(val) => {
-				if (val) {
-					onValueChange(val.toDate(getLocalTimeZone()));
-				}
+				onValueChange(val);
+
 				open = false;
 			}}
 		/>
