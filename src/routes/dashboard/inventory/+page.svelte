@@ -34,6 +34,7 @@
 	import { Input } from "$lib/components/ui/input";
 	import Plural from "$lib/components/utils/Plural.svelte";
 	import BulkUpdatePopover from "$lib/components/items/table/BulkUpdatePopover.svelte";
+	import ButtonGroup from "$lib/components/ui/button-group/button-group.svelte";
 
 	const table_state = new TableState({
 		key: "inventory-table",

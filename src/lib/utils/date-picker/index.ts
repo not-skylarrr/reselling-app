@@ -39,6 +39,7 @@ type DateMatch = {
 	date: Date;
 	result_string: string;
 	date_string?: string;
+	includes_time?: boolean;
 	score: number;
 	id: string;
 };
@@ -135,6 +136,7 @@ const IN_MATCH: DatePatternMatcher = {
 					result_string,
 					score: match_score,
 					id: BuildResultId("in", option_date, result_string),
+					includes_time: false,
 				});
 			}
 		}
@@ -188,7 +190,7 @@ const AGO_MATCH: DatePatternMatcher = {
 
 		if (quantifier == undefined || quantifier.length == 0) return [];
 
-		if (trailing && trailing.length > 0 && !trailing.startsWith("ago")) return [];
+		if (trailing && trailing.length > 0 && !"ago".startsWith(trailing)) return [];
 
 		const matches: DateMatch[] = [];
 
@@ -821,6 +823,7 @@ function ApplyTimeOffset(input: string, matches: DateMatch[]): DateMatch[] {
 		return {
 			date: new_match_date,
 			date_string: format(new_match_date, "PP 'at' HH:mm"),
+			includes_time: true,
 			result_string: match.result_string,
 			score: match.score,
 			id: match.id,

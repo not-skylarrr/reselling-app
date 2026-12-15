@@ -17,6 +17,7 @@
 	import { CreateTableFilter } from "../lib/filters/lib/utils";
 	import type { TableState } from "$lib/table/init.svelte";
 	import { cn } from "$lib/utils";
+	import DateFilterOptionRenderer from "./filters/DateFilterOptionRenderer.svelte";
 
 	type Props = {
 		label?: string;
@@ -91,7 +92,7 @@
 				</DropdownMenuSubTrigger>
 				<DropdownMenuSubContent
 					align="start"
-					class={cn("w-64", column.filter.id == "option" && "p-0")}
+					class={cn("w-64", column.filter.operations_use_select && "p-0")}
 				>
 					{#if column.filter.id == "option"}
 						<AddFilterOptionRenderer
@@ -137,6 +138,14 @@
 								{column.filter.meta.trueLabel ?? "True"}
 							</DropdownMenuItem>
 						{/each}
+					{/if}
+
+					{#if column.filter.id == "date"}
+						<DateFilterOptionRenderer
+							operations={column.filter.available_operations}
+							onFilterAdd={(operation_id, date) =>
+								HandleFilterAdd(column.filter, column.id, operation_id, date)}
+						/>
 					{/if}
 				</DropdownMenuSubContent>
 			</DropdownMenuSub>

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { auth_client } from "$lib/auth-client.js";
+	import { Avatar } from "$lib/components/ui/avatar";
+	import AvatarFallback from "$lib/components/ui/avatar/avatar-fallback.svelte";
 	import { Button } from "$lib/components/ui/button/index.js";
 	import {
 		Item,
@@ -57,42 +59,45 @@
 		</p>
 	</div>
 
-	{#if data.organizations.length > 0}
-		<div class="flex w-full max-w-128 flex-col gap-2">
-			{#each data.organizations as org (org.id)}
-				<Item variant="outline">
-					<ItemMedia variant="icon">
-						<div
-							class="flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground"
-						>
-							<p>{GetWorkspaceInitials(org.name)}</p>
-						</div>
-					</ItemMedia>
+	<div class="grid w-full max-w-xl grid-cols-2 gap-2 lg:grid-cols-3 xl:grid-cols-4">
+		{#each data.organizations.slice(0, 4) as org (org.id)}
+			<button
+				class="flex size-32 flex-col items-center justify-center gap-4 overflow-hidden rounded-lg p-2 hover:bg-accent"
+				onclick={() => HandleOrgSelect(org.id)}
+			>
+				<Avatar class="size-18 rounded-sm after:border-none">
+					<AvatarFallback class="rounded-sm border text-lg">
+						<p>{GetWorkspaceInitials(org.name)}</p>
+					</AvatarFallback>
+				</Avatar>
 
-					<ItemContent>
-						<ItemTitle class="text-base font-medium">{org.name}</ItemTitle>
-						<ItemDescription>Some meta text</ItemDescription>
-					</ItemContent>
+				<p class="line-clamp-1 text-center text-sm font-medium text-ellipsis">{org.name}</p>
+			</button>
+		{/each}
 
-					<ItemActions>
-						<Button
-							disabled={status == "pending"}
-							onclick={() => HandleOrgSelect(org.id)}
-							variant="outline">Open Workspace</Button
-						>
-					</ItemActions>
-				</Item>
+		{#if data.organizations.length < 4}
+			{#each new Array(4 - data.organizations.length - 1) as _}
+				<div></div>
 			{/each}
-		</div>
-	{/if}
 
-	<div class="flex w-full max-w-92 flex-col-reverse items-center gap-3 md:flex-row">
-		<Button class="h-10 w-full md:flex-1" onclick={HandleSignOut} variant="outline"
+			<a
+				class="flex size-32 flex-col items-center justify-center gap-4 rounded-lg p-2 text-muted-foreground hover:bg-accent"
+				href="/auth/workspace/create"
+			>
+				<div class="flex size-18 items-center justify-center">
+					<LucidePlus />
+				</div>
+
+				<div class="flex flex-col">
+					<p class="text-center text-sm">New Workspace</p>
+				</div>
+			</a>
+		{/if}
+	</div>
+
+	<div class="flex w-full max-w-xl flex-col-reverse items-center gap-3 md:flex-row">
+		<Button class="h-10 w-full md:flex-1" onclick={HandleSignOut} variant="destructive"
 			><LucideLogOut /> Sign Out</Button
-		>
-
-		<Button class="h-10 w-full md:flex-1" href="/auth/workspace/create"
-			><LucidePlus /> New Workspace</Button
 		>
 	</div>
 </div>

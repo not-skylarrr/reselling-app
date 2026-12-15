@@ -162,7 +162,7 @@ export const ItemTableColumns = [
 		},
 		minSize: 184,
 		filterFn: AdvancedFilter,
-		sortFn: (a, b, dir) => {
+		sortFn: (a, b) => {
 			if (!a.original.location && !b.original.location) return 0;
 			if (a.original.location && b.original.location)
 				return a.original.location.name.localeCompare(b.original.location.name);

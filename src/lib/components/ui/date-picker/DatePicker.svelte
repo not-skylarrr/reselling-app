@@ -36,6 +36,7 @@
 		maxDate?: Date;
 		minValue?: DateValue;
 		maxValue?: DateValue;
+		type?: "calendar" | "language";
 	};
 
 	let {
@@ -62,6 +63,7 @@
 		captionLayout = "dropdown",
 		weekdayFormat = "short",
 		locale = "en-US",
+		type = "calendar",
 		...calendarProps
 	}: Props = $props();
 

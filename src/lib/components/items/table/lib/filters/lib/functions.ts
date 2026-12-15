@@ -121,6 +121,7 @@ export const OptionFilter = <T extends RowData>({
 		accessor_fn: accessor_fn,
 		allow_swap: false,
 		available_operations: available_operations,
+		operations_use_select: true,
 		display_meta: {
 			icon: icon,
 			name: name,
@@ -254,9 +255,9 @@ export const DateFilter = <T>({
 	name,
 }: DateFilterOptions<T>): FilterDef<T> => {
 	const available_operations: FilterOperation[] = [
-		{ id: "date:less-than", label: "Before" },
-		{ id: "date:equal", label: "Is" },
-		{ id: "date:greater-than", label: "After" },
+		{ id: "date:less-than", label: "Is Before" },
+		{ id: "date:equal", label: "Is On" },
+		{ id: "date:greater-than", label: "Is After" },
 	];
 
 	return {
@@ -264,6 +265,7 @@ export const DateFilter = <T>({
 		accessor_fn: accessor_fn,
 		allow_swap: true,
 		available_operations: available_operations,
+		operations_use_select: true,
 		display_meta: {
 			icon: icon,
 			name: name,

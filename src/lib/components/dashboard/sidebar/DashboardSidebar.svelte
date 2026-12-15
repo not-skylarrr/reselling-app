@@ -17,6 +17,7 @@
 		LucidePackage,
 		LucidePlus,
 		LucideTable,
+		LucideTrendingUp,
 	} from "@lucide/svelte";
 	import DashboardSidebarHeader from "./DashboardSidebarHeader.svelte";
 	import DashboardSidebarFooter from "./DashboardSidebarFooter.svelte";
@@ -50,7 +51,7 @@
 						<SidebarMenuButton tooltipContent="Analytics">
 							{#snippet child({ props })}
 								<a href="/dashboard/analytics" {...props}>
-									<LucideLayoutGrid /> Analytics
+									<LucideTrendingUp /> Analytics
 								</a>
 							{/snippet}
 						</SidebarMenuButton>
